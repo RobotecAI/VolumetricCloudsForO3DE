@@ -195,7 +195,11 @@ namespace VolumetricClouds
         auto scenePtr = AZ::RPI::Scene::GetSceneForEntityId(m_entityId);
         if (scenePtr)
         {
-            m_computeFeatureProcessor = scenePtr->EnableFeatureProcessor<CloudTexturesComputeFeatureProcessor>();
+            m_computeFeatureProcessor = scenePtr->GetFeatureProcessor<CloudTexturesComputeFeatureProcessor>();
+            if (!m_computeFeatureProcessor)
+            {
+                m_computeFeatureProcessor = scenePtr->EnableFeatureProcessor<CloudTexturesComputeFeatureProcessor>();
+            }
         }
         AZ_Assert(!!m_computeFeatureProcessor, "CloudTextureComputeComponentController failed to enable CloudTexturesComputeFeatureProcessor!");
         return m_computeFeatureProcessor;
